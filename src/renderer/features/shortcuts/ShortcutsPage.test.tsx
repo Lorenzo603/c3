@@ -66,4 +66,68 @@ describe('ShortcutsPage', () => {
       expect(screen.getByText('VS Code opened for ~/p/gitlab/lxitcrm.')).toBeInTheDocument();
     });
   });
+
+  it('launches Transcribe Server shortcut', async () => {
+    const launchShortcutSpy = vi
+      .fn<ShortcutsGateway['launchShortcut']>()
+      .mockResolvedValue({
+        shortcutId: 'start-transcribe-server',
+        accepted: true,
+        message: 'Transcribe server started.'
+      });
+
+    const gateway = createGateway({ launchShortcut: launchShortcutSpy });
+
+    render(<ShortcutsPage gateway={gateway} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Start Transcribe Server' }));
+
+    await waitFor(() => {
+      expect(launchShortcutSpy).toHaveBeenCalledWith({
+        shortcutId: 'start-transcribe-server'
+      });
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText('Transcribe server started.')).toBeInTheDocument();
+    });
+  });
+
+  it('launches Transcribe Proxy shortcut', async () => {
+    const launchShortcutSpy = vi
+      .fn<ShortcutsGateway['launchShortcut']>()
+      .mockResolvedValue({
+        shortcutId: 'start-transcribe-proxy',
+        accepted: true,
+        message: 'Transcribe proxy started.'
+      });
+
+    const gateway = createGateway({ launchShortcut: launchShortcutSpy });
+
+    render(<ShortcutsPage gateway={gateway} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Start Transcribe Proxy' }));
+
+    await waitFor(() => {
+      expect(launchShortcutSpy).toHaveBeenCalledWith({
+        shortcutId: 'start-transcribe-proxy'
+      });
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText('Transcribe proxy started.')).toBeInTheDocument();
+    });
+  });
+
+  it('lists transcribe shortcuts after the existing shortcuts', () => {
+    render(<ShortcutsPage gateway={createGateway()} />);
+
+    const labels = screen.getAllByRole('button').map((button) => button.textContent);
+
+    expect(labels.slice(-3)).toEqual([
+      'Start Llama.cpp Router',
+      'Start Transcribe Server',
+      'Start Transcribe Proxy'
+    ]);
+  });
 });

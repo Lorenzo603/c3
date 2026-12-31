@@ -39,6 +39,16 @@ const SHORTCUTS: ShortcutDefinition[] = [
     id: 'start-llamacpp-router',
     label: 'Start Llama.cpp Router',
     launchingLabel: 'Starting Llama.cpp Router...'
+  },
+  {
+    id: 'start-transcribe-server',
+    label: 'Start Transcribe Server',
+    launchingLabel: 'Starting Transcribe Server...'
+  },
+  {
+    id: 'start-transcribe-proxy',
+    label: 'Start Transcribe Proxy',
+    launchingLabel: 'Starting Transcribe Proxy...'
   }
 ];
 

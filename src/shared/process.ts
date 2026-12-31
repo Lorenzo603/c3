@@ -11,7 +11,9 @@ export type ShortcutId =
   | 'open-vscode-lxitcrm'
   | 'open-vscode-crmsapp'
   | 'open-vscode-one-cst'
-  | 'start-llamacpp-router';
+  | 'start-llamacpp-router'
+  | 'start-transcribe-server'
+  | 'start-transcribe-proxy';
 
 export type ProcessStatus =
   | 'running'

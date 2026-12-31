@@ -119,6 +119,20 @@ function resolveShortcutExecutionPlan(shortcutId: ShortcutId): ShortcutExecution
         commandPreview: '/Users/furrerl/ai/start-llamacpp-router.sh',
         successMessage: 'Llama.cpp router started.'
       };
+    case 'start-transcribe-server':
+      return {
+        command: '/bin/zsh',
+        args: ['-lc', '/Users/furrerl/ai/start-transcribe-server.sh'],
+        commandPreview: '/Users/furrerl/ai/start-transcribe-server.sh',
+        successMessage: 'Transcribe server started.'
+      };
+    case 'start-transcribe-proxy':
+      return {
+        command: '/bin/zsh',
+        args: ['-lc', '/Users/furrerl/ai/start-transcribe-proxy.sh'],
+        commandPreview: '/Users/furrerl/ai/start-transcribe-proxy.sh',
+        successMessage: 'Transcribe proxy started.'
+      };
     default:
       return undefined;
   }
