@@ -56,23 +56,6 @@ function resolveRuntimeMode() {
 
 const runtime = createProcessRuntime({ mode: resolveRuntimeMode() });
 
-const OPEN_BRUNO_CRM_APPS_SCRIPT = `tell application "iTerm2"
-  activate
-
-  if (count of windows) = 0 then
-    create window with default profile
-  else
-    tell current window
-      create tab with default profile
-    end tell
-  end if
-
-  tell current session of current window
-    set name to "New Tab"
-    write text "cd ~/p/gitlab/lxitcrm/crm-microservices/api-bruno-crmapps; code ."
-  end tell
-end tell`;
-
 interface ShortcutExecutionPlan {
   command: string;
   args: string[];
@@ -83,35 +66,6 @@ interface ShortcutExecutionPlan {
 
 function resolveShortcutExecutionPlan(shortcutId: ShortcutId): ShortcutExecutionPlan | undefined {
   switch (shortcutId) {
-    case 'open-bruno-crmapps':
-      return {
-        command: 'osascript',
-        args: ['-e', OPEN_BRUNO_CRM_APPS_SCRIPT],
-        commandPreview: `osascript -e '${OPEN_BRUNO_CRM_APPS_SCRIPT}'`,
-        successMessage: 'Shortcut launched in iTerm2.',
-        requiresMacOs: true
-      };
-    case 'open-vscode-lxitcrm':
-      return {
-        command: 'zsh',
-        args: ['-lc', 'code ~/p/gitlab/lxitcrm'],
-        commandPreview: 'code ~/p/gitlab/lxitcrm',
-        successMessage: 'VS Code opened for ~/p/gitlab/lxitcrm.'
-      };
-    case 'open-vscode-crmsapp':
-      return {
-        command: 'zsh',
-        args: ['-lc', 'code ~/p/gitlab/lxitcrm/crmsapp'],
-        commandPreview: 'code ~/p/gitlab/lxitcrm/crmsapp',
-        successMessage: 'VS Code opened for ~/p/gitlab/lxitcrm/crmsapp.'
-      };
-    case 'open-vscode-one-cst':
-      return {
-        command: 'zsh',
-        args: ['-lc', 'code ~/p/gitlab/lxitcrm/one-cst'],
-        commandPreview: 'code ~/p/gitlab/lxitcrm/one-cst',
-        successMessage: 'VS Code opened for ~/p/gitlab/lxitcrm/one-cst.'
-      };
     case 'start-llamacpp-router':
       return {
         command: '/bin/zsh',

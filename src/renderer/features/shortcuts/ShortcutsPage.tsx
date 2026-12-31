@@ -15,27 +15,6 @@ interface ShortcutDefinition {
 
 const SHORTCUTS: ShortcutDefinition[] = [
   {
-    id: 'open-bruno-crmapps',
-    label: 'Open Bruno CRM Apps in iTerm2',
-    launchingLabel: 'Launching Bruno CRM Apps...',
-    iconPath: '/process-logos/bruno.png'
-  },
-  {
-    id: 'open-vscode-lxitcrm',
-    label: 'Open VS Code: lxitcrm',
-    launchingLabel: 'Opening VS Code: lxitcrm...'
-  },
-  {
-    id: 'open-vscode-crmsapp',
-    label: 'Open VS Code: crmsapp',
-    launchingLabel: 'Opening VS Code: crmsapp...'
-  },
-  {
-    id: 'open-vscode-one-cst',
-    label: 'Open VS Code: one-cst',
-    launchingLabel: 'Opening VS Code: one-cst...'
-  },
-  {
     id: 'start-llamacpp-router',
     label: 'Start Llama.cpp Router',
     launchingLabel: 'Starting Llama.cpp Router...'

@@ -57,7 +57,7 @@ describe('process gateway contracts', () => {
         message: 'not enabled'
       }),
       launchShortcut: vi.fn().mockResolvedValue({
-        shortcutId: 'open-bruno-crmapps',
+        shortcutId: 'start-transcribe-server',
         accepted: false,
         message: 'not enabled'
       })

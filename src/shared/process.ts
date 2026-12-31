@@ -7,10 +7,6 @@ export const IPC_CHANNELS = {
 } as const;
 
 export type ShortcutId =
-  | 'open-bruno-crmapps'
-  | 'open-vscode-lxitcrm'
-  | 'open-vscode-crmsapp'
-  | 'open-vscode-one-cst'
   | 'start-llamacpp-router'
   | 'start-transcribe-server'
   | 'start-transcribe-proxy';

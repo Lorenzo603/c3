@@ -15,58 +15,6 @@ function createGateway(overrides: Partial<ShortcutsGateway> = {}): ShortcutsGate
 }
 
 describe('ShortcutsPage', () => {
-  it('launches Bruno CRM Apps shortcut and shows feedback', async () => {
-    const launchShortcutSpy = vi
-      .fn<ShortcutsGateway['launchShortcut']>()
-      .mockResolvedValue({
-        shortcutId: 'open-bruno-crmapps',
-        accepted: true,
-        message: 'Shortcut launched in iTerm2.'
-      });
-
-    const gateway = createGateway({ launchShortcut: launchShortcutSpy });
-
-    render(<ShortcutsPage gateway={gateway} />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Open Bruno CRM Apps in iTerm2' }));
-
-    await waitFor(() => {
-      expect(launchShortcutSpy).toHaveBeenCalledWith({
-        shortcutId: 'open-bruno-crmapps'
-      });
-    });
-
-    await waitFor(() => {
-      expect(screen.getByText('Shortcut launched in iTerm2.')).toBeInTheDocument();
-    });
-  });
-
-  it('launches lxitcrm VS Code shortcut', async () => {
-    const launchShortcutSpy = vi
-      .fn<ShortcutsGateway['launchShortcut']>()
-      .mockResolvedValue({
-        shortcutId: 'open-vscode-lxitcrm',
-        accepted: true,
-        message: 'VS Code opened for ~/p/gitlab/lxitcrm.'
-      });
-
-    const gateway = createGateway({ launchShortcut: launchShortcutSpy });
-
-    render(<ShortcutsPage gateway={gateway} />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Open VS Code: lxitcrm' }));
-
-    await waitFor(() => {
-      expect(launchShortcutSpy).toHaveBeenCalledWith({
-        shortcutId: 'open-vscode-lxitcrm'
-      });
-    });
-
-    await waitFor(() => {
-      expect(screen.getByText('VS Code opened for ~/p/gitlab/lxitcrm.')).toBeInTheDocument();
-    });
-  });
-
   it('launches Transcribe Server shortcut', async () => {
     const launchShortcutSpy = vi
       .fn<ShortcutsGateway['launchShortcut']>()
@@ -119,15 +67,21 @@ describe('ShortcutsPage', () => {
     });
   });
 
-  it('lists transcribe shortcuts after the existing shortcuts', () => {
+  it('renders exactly the remaining shortcuts in order', () => {
     render(<ShortcutsPage gateway={createGateway()} />);
 
     const labels = screen.getAllByRole('button').map((button) => button.textContent);
 
-    expect(labels.slice(-3)).toEqual([
+    expect(labels).toEqual([
       'Start Llama.cpp Router',
       'Start Transcribe Server',
       'Start Transcribe Proxy'
     ]);
+  });
+
+  it('does not render VS Code or Bruno launcher shortcuts', () => {
+    render(<ShortcutsPage gateway={createGateway()} />);
+
+    expect(screen.queryAllByRole('button', { name: /Open VS Code|Open Bruno/i })).toHaveLength(0);
   });
 });
